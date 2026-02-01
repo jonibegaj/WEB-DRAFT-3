@@ -524,6 +524,38 @@ const usernameInput = document.getElementById('usernameInput');
 const startQuizBtn = document.getElementById('startQuizBtn');
 const retryBtn = document.getElementById('retryBtn');
 const victoryRetryBtn = document.getElementById('victoryRetryBtn');
+const initialLeaderboardModal = document.getElementById('initialLeaderboardModal');
+const initialLeaderboardList = document.getElementById('initialLeaderboardList');
+const showUsernameModalBtn = document.getElementById('showUsernameModalBtn');
+
+// Fetch Leaderboard on Load
+document.addEventListener('DOMContentLoaded', () => {
+    fetchInitialLeaderboard();
+});
+
+function renderLeaderboardData(data, elementId) {
+    const list = document.getElementById(elementId);
+    if (!list) return;
+    list.innerHTML = data.slice(0, 5).map((entry, index) => `
+        <li><span>${index + 1}. ${entry.username}</span> <span>${entry.points} pts</span></li>
+    `).join('');
+}
+
+async function fetchInitialLeaderboard() {
+    try {
+        const response = await fetch('http://localhost:5000/api/leaderboard');
+        const leaderboard = await response.json();
+        renderLeaderboardData(leaderboard, 'initialLeaderboardList');
+    } catch (error) {
+        console.error("Error fetching initial leaderboard:", error);
+    }
+}
+
+// Show Username Modal
+showUsernameModalBtn.addEventListener('click', () => {
+    initialLeaderboardModal.classList.remove('active');
+    usernameModal.classList.add('active');
+});
 
 // Handle Username Selection
 startQuizBtn.addEventListener('click', () => {
@@ -713,10 +745,7 @@ async function fetchLeaderboard() {
     try {
         const response = await fetch('http://localhost:5000/api/leaderboard');
         const leaderboard = await response.json();
-        const list = document.getElementById('leaderboardList');
-        list.innerHTML = leaderboard.slice(0, 5).map(entry => `
-            <li><span>${entry.username}</span> <span>${entry.points} pts</span></li>
-        `).join('');
+        renderLeaderboardData(leaderboard, 'leaderboardList');
     } catch (error) {
         console.error("Error fetching leaderboard:", error);
     }
@@ -724,13 +753,15 @@ async function fetchLeaderboard() {
 
 // Retry Button
 retryBtn.addEventListener('click', () => {
-    usernameModal.classList.add('active');
+    initialLeaderboardModal.classList.add('active'); // Return to start
     gameOverModal.classList.remove('active');
+    fetchInitialLeaderboard(); // Refresh scores
 });
 
 victoryRetryBtn.addEventListener('click', () => {
-    usernameModal.classList.add('active');
+    initialLeaderboardModal.classList.add('active'); // Return to start
     victoryModal.classList.remove('active');
+    fetchInitialLeaderboard(); // Refresh scores
 });
 
 // REMOVED initGame call from here as it now starts after username entry

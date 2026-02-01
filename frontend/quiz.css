@@ -353,13 +353,15 @@
     margin-bottom: 10px;
 }
 
-#leaderboardList {
+#leaderboardList,
+#initialLeaderboardList {
     list-style: none;
     padding: 0;
     margin: 0;
 }
 
-#leaderboardList li {
+#leaderboardList li,
+#initialLeaderboardList li {
     display: flex;
     justify-content: space-between;
     padding: 8px 0;
@@ -367,11 +369,13 @@
     font-weight: 500;
 }
 
-#leaderboardList li:last-child {
+#leaderboardList li:last-child,
+#initialLeaderboardList li:last-child {
     border-bottom: none;
 }
 
-#leaderboardList li span:last-child {
+#leaderboardList li span:last-child,
+#initialLeaderboardList li span:last-child {
     color: #28a745;
     font-weight: bold;
 }

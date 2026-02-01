@@ -27,8 +27,27 @@
         </nav>
     </header>
 
+    <!-- Initial Leaderboard Modal -->
+    <div class="modal active" id="initialLeaderboardModal">
+        <div class="modal-content">
+            <h2 style="color: #001f54;">🏆 Quiz Leaderboard</h2>
+            <p>See who's leading the pack before you play!</p>
+            <div class="leaderboard-section">
+                <h3>Leaderboard</h3>
+                <ul id="initialLeaderboardList">
+                    <!-- Loaded via JS -->
+                </ul>
+            </div>
+            <div style="display: flex; gap: 1rem; justify-content: center;">
+                <button class="retry-btn" id="showUsernameModalBtn">Play Now</button>
+                <a href="index.html" class="retry-btn"
+                    style="background: #6c757d; text-decoration: none; display: flex; align-items: center; justify-content: center;">Home</a>
+            </div>
+        </div>
+    </div>
+
     <!-- Username Selection Modal -->
-    <div class="modal active" id="usernameModal">
+    <div class="modal" id="usernameModal">
         <div class="modal-content">
             <h2>Enter Your Name</h2>
             <p>Enter your username to join the leaderboard!</p>
@@ -39,9 +58,6 @@
     </div>
 
     <div class="quiz-container">
-        <!-- Exit Button -->
-        <a href="index.html" class="exit-quiz" title="Exit Quiz">&times;</a>
-
         <!-- Points Tracker -->
         <div class="points-tracker">
             <div class="points-display">
